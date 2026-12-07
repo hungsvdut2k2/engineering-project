@@ -87,6 +87,6 @@ An invariant is an internal guarantee that must hold across the object's entire 
   chunks = [Chunk("a", 0, "s.txt")]
   doc = Document(chunks, "s.txt")
   chunks.append(Chunk("b", 1, "s.txt"))  # try to corrupt doc from outside
-  assert len(doc) == 1                    # invariant held!
+  assert len(doc) == 1  # invariant held!
   ```
 - **Example (immutability invariant):** *"A frozen `Chunk` must reject attribute mutation"* (`with pytest.raises(FrozenInstanceError): chunk.text = "changed"`).

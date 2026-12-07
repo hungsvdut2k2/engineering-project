@@ -15,8 +15,8 @@ class Chunk:
 
 class Document:
     """
-    Document hold a list of chunks and its source. It is used to represent 
-    a document that has been split into chunks, along with the source from 
+    Document hold a list of chunks and its source. It is used to represent
+    a document that has been split into chunks, along with the source from
     which it was extracted.
     """
 
@@ -28,12 +28,10 @@ class Document:
         return len(self.chunks)
 
     @overload
-    def __getitem__(self, index: int) -> Chunk:
-        ...
+    def __getitem__(self, index: int) -> Chunk: ...
 
     @overload
-    def __getitem__(self, index: slice) -> list[Chunk]:
-        ...
+    def __getitem__(self, index: slice) -> list[Chunk]: ...
 
     def __getitem__(self, index: int | slice) -> Chunk | list[Chunk]:
         return self.chunks[index]

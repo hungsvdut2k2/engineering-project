@@ -15,10 +15,10 @@ def test_chunk_length() -> None:
 def test_document_equality() -> None:
     chunk1 = Chunk("This is the first chunk.", 0, "source1.txt")
     chunk2 = Chunk("This is the second chunk.", 1, "source1.txt")
-    
+
     chunk3 = Chunk("This is the first chunk.", 0, "source1.txt")
     chunk4 = Chunk("This is the second chunk.", 1, "source1.txt")
-    
+
     document1 = Document([chunk1, chunk2], "source1.txt")
     document2 = Document([chunk3, chunk4], "source1.txt")
 
@@ -26,12 +26,13 @@ def test_document_equality() -> None:
 
     document3 = Document([chunk1], "source1.txt")
     assert document1 != document3
-    
+
+
 def test_document_chunk_equality() -> None:
     chunk1 = Chunk("This is the first chunk.", 0, "source1.txt")
     chunk2 = Chunk("This is the second chunk.", 1, "source1.txt")
     document1 = Document([chunk1, chunk2], "source1.txt")
-    
+
     assert document1[0].text == "This is the first chunk."
 
 
