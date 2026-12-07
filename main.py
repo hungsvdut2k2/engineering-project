@@ -2,6 +2,7 @@ import logging
 
 logging.basicConfig(level=logging.INFO)
 
+
 def add(a: int, b: int) -> int:
     return a + b
 
